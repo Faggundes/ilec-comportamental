@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Assessment Completo – DISC + Temperamentos + Big Five + Motivação/Estresse + ICP</title>
+  <style>
+    :root{
+      --bg:#0b0f19; --card:#121a2a; --muted:#9aa4b2; --text:#e7eefc; --line:#24314d;
+      --good:#4ade80; --warn:#fbbf24; --bad:#fb7185; --accent:#7aa2ff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#070a12, #0b0f19);color:var(--text)}
+    header{padding:16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,15,25,.85);backdrop-filter: blur(10px);z-index:10}
+    header h1{margin:0;font-size:15px;font-weight:900;letter-spacing:.2px}
+    header .sub{margin-top:6px;color:var(--muted);font-size:12px;line-height:1.35}
+    main{max-width:1150px;margin:0 auto;padding:16px;display:grid;gap:14px}
+    .grid{display:grid;grid-template-columns: 1.15fr .85fr;gap:14px}
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr} }
+
+    .card{background:rgba(18,26,42,.9);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow: 0 10px 30px rgba(0,0,0,.25)}
+    .card h2{margin:0 0 10px 0;font-size:14px}
+    .muted{color:var(--muted);font-size:12px;line-height:1.35}
+    .tiny{font-size:11px;color:var(--muted)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width: 720px){ .row{grid-template-columns:1fr} }
+
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+    input[type="text"]{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0c1322;color:var(--text);outline:none}
+    select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0c1322;color:var(--text);outline:none}
+
+    .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    button{border:1px solid var(--line);background:#0c1322;color:var(--text);padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:800}
+    button:hover{filter:brightness(1.08)}
+
+    .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}
+    .tag{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;margin:4px 6px 0 0;color:var(--muted)}
+    .good{color:var(--good)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+
+    .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width: 720px){ .kpi{grid-template-columns:1fr} }
+    .kpi .box{border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(12,19,34,.55)}
+    .kpi .box .v{font-size:16px;font-weight:950;margin-top:4px;line-height:1.2}
+
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media (max-width: 980px){ .split{grid-template-columns:1fr} }
+
+    canvas{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:rgba(12,19,34,.55)}
+
+    details{border:1px solid var(--line);border-radius:12px;background:rgba(12,19,34,.55);padding:10px}
+    details summary{cursor:pointer;font-weight:900;color:rgba(231,238,252,.92);outline:none}
+    details .muted{margin-top:6px}
+
+    .qwrap{display:grid;gap:10px;margin-top:10px}
+    .q{border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(11,18,32,.55)}
+    .qt{font-size:13px;line-height:1.35;margin-bottom:8px}
+    .scale{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .chip{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:999px;background:#0b1220;font-size:12px;color:var(--muted)}
+    .chip input{accent-color:var(--accent)}
+
+    .report{white-space:pre-wrap;line-height:1.4;font-size:13px}
+
+    .prog{height:10px;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#0c1322}
+    .prog > div{height:100%;background:rgba(122,162,255,.8);width:0%}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Assessment Completo – DISC + Temperamentos + Big Five + Motivação/Estresse + ICP (95 itens)</h1>
+  <div class="sub">
+    Offline • Um arquivo • Relatório e gráficos dinâmicos. Exportação: Ctrl/Cmd+P → “Salvar como PDF”.<br>
+    Nota ética: uso organizacional (R&S / desenvolvimento). Não é diagnóstico ou laudo psicológico.
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <section class="card">
+      <h2>Dados do candidato</h2>
+      <div class="row">
+        <div>
+          <label>Nome</label>
+          <input id="nome" type="text" placeholder="Ex.: Maria Souza" />
+        </div>
+        <div>
+          <label>Cargo analisado</label>
+          <input id="cargo" type="text" placeholder="Ex.: Vendas | Administrativo | Financeiro | Liderança | Saúde" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div>
+          <label>Processo / Vaga (opcional)</label>
+          <input id="processo" type="text" placeholder="Ex.: Ótica Popular – Fev/2026" />
+        </div>
+        <div>
+          <label>Modo de aplicação</label>
+          <select id="modo">
+            <option>Online</option>
+            <option>Presencial</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button id="btnGerar">Gerar relatório</button>
+        <button id="btnReset">Limpar</button>
+        <button id="btnExemplo">Preencher exemplo</button>
+      </div>
+
+      <div style="margin-top:10px" class="muted">
+        Escala: 1 Discordo totalmente • 2 Discordo parcialmente • 3 Neutro • 4 Concordo parcialmente • 5 Concordo totalmente.
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="tiny">Progresso de respostas</div>
+        <div class="prog"><div id="progBar"></div></div>
+        <div class="tiny" id="progText" style="margin-top:6px">0/95 respondidas</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>KPIs (após gerar)</h2>
+      <div class="kpi">
+        <div class="box">
+          <div class="tiny">DISC predominante</div>
+          <div id="kpiDisc" class="v">—</div>
+        </div>
+        <div class="box">
+          <div class="tiny">Temperamento predominante</div>
+          <div id="kpiTemp" class="v">—</div>
+        </div>
+        <div class="box">
+          <div class="tiny">ICP (Confiança)</div>
+          <div id="kpiIcp" class="v">—</div>
+        </div>
+        <div class="box">
+          <div class="tiny">Motivação / Estresse</div>
+          <div id="kpiME" class="v">—</div>
+        </div>
+      </div>
+
+      <div id="kpiTags" style="margin-top:10px"></div>
+
+      <div class="tiny" style="margin-top:10px">
+        “Confiança operacional” = indicador interno (completude + consistência). Não substitui alfa de Cronbach.
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Questionário (95 itens)</h2>
+
+    <details open>
+      <summary>DISC (40 itens)</summary>
+      <div class="muted">D (1–10), I (11–20), S (21–30), C (31–40)</div>
+      <div id="secDISC" class="qwrap"></div>
+    </details>
+
+    <details>
+      <summary>Big Five (25 itens)</summary>
+      <div class="muted">Abertura (41–45), Conscienciosidade (46–50), Extroversão (51–55), Amabilidade (56–60), Estabilidade emocional (61–65)</div>
+      <div id="secB5" class="qwrap"></div>
+    </details>
+
+    <details>
+      <summary>Motivação (10 itens)</summary>
+      <div class="muted">Fatores de motivação no trabalho (66–75)</div>
+      <div id="secMOT" class="qwrap"></div>
+    </details>
+
+    <details>
+      <summary>Estresse (10 itens)</summary>
+      <div class="muted">Gatilhos de estresse e desgaste (76–85)</div>
+      <div id="secSTR" class="qwrap"></div>
+    </details>
+
+    <details>
+      <summary>ICP – Confiança e maturidade (10 itens)</summary>
+      <div class="muted">Autopercepção, feedback, responsabilidade e prontidão (86–95)</div>
+      <div id="secICP" class="qwrap"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Gráficos</h2>
+    <div class="split">
+      <div>
+        <div class="pill">DISC (Pizza)</div>
+        <canvas id="cvDisc" width="800" height="520"></canvas>
+      </div>
+      <div>
+        <div class="pill">Temperamentos (Pizza)</div>
+        <canvas id="cvTemp" width="800" height="520"></canvas>
+      </div>
+      <div>
+        <div class="pill">Big Five (Radar)</div>
+        <canvas id="cvBig5" width="800" height="520"></canvas>
+      </div>
+      <div>
+        <div class="pill">Motivação x Estresse (Barras)</div>
+        <canvas id="cvME" width="800" height="520"></canvas>
+      </div>
+      <div>
+        <div class="pill">ICP (Gauge / Barra)</div>
+        <canvas id="cvICP" width="800" height="520"></canvas>
+      </div>
+      <div>
+        <div class="pill">Carreira em Y (Barras)</div>
+        <canvas id="cvY" width="800" height="520"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Relatório individual (dinâmico)</h2>
+    <div id="report" class="report muted">Preencha e clique em “Gerar relatório”.</div>
+  </section>
+</main>
+
+<script>
+/* =========================================================
+   0) UTILIDADES
+========================================================= */
+const SCALE_LABELS = ["1","2","3","4","5"];
+function mean(arr){
+  const vals = arr.filter(v=>typeof v==="number");
+  if(!vals.length) return 0;
+  return vals.reduce((a,b)=>a+b,0)/vals.length;
+}
+function clamp(n,min,max){ return Math.max(min, Math.min(max, n)); }
+function fmt1(n){ return (Math.round(n*10)/10).toFixed(1); }
+function toPct(score){ return clamp((score/5)*100,0,100); }
+function todayBR(){ return new Date().toLocaleDateString("pt-BR"); }
+function qNum(qid){ return Number(String(qid).replace("Q","")); } // ✅ FIX CRÍTICO
+
+/* =========================================================
+   1) QUESTÕES (95 itens)
+========================================================= */
+const QUESTIONS = [
+  // DISC D (1-10)
+  { id:"Q1", txt:"Gosto de assumir a liderança quando percebo falta de direção.", dim:"DISC_D" },
+  { id:"Q2", txt:"Sinto-me confortável tomando decisões rápidas, mesmo com informações incompletas.", dim:"DISC_D" },
+  { id:"Q3", txt:"Prefiro agir imediatamente a esperar consenso.", dim:"DISC_D" },
+  { id:"Q4", txt:"Encaro conflitos como parte natural do trabalho.", dim:"DISC_D" },
+  { id:"Q5", txt:"Tenho facilidade em cobrar resultados das pessoas.", dim:"DISC_D" },
+  { id:"Q6", txt:"Competição me estimula.", dim:"DISC_D" },
+  { id:"Q7", txt:"Fico impaciente com processos lentos ou burocráticos.", dim:"DISC_D" },
+  { id:"Q8", txt:"Prefiro ambientes com metas agressivas.", dim:"DISC_D" },
+  { id:"Q9", txt:"Tomo iniciativa mesmo sem ser solicitado.", dim:"DISC_D" },
+  { id:"Q10", txt:"Prefiro autonomia a supervisão constante.", dim:"DISC_D" },
+
+  // DISC I (11-20)
+  { id:"Q11", txt:"Gosto de interagir e conversar com diferentes pessoas.", dim:"DISC_I" },
+  { id:"Q12", txt:"Consigo persuadir e engajar outras pessoas com facilidade.", dim:"DISC_I" },
+  { id:"Q13", txt:"Ambientes sociais me energizam.", dim:"DISC_I" },
+  { id:"Q14", txt:"Tenho facilidade em criar conexões rapidamente.", dim:"DISC_I" },
+  { id:"Q15", txt:"Gosto de reconhecimento público.", dim:"DISC_I" },
+  { id:"Q16", txt:"Sou otimista mesmo em situações difíceis.", dim:"DISC_I" },
+  { id:"Q17", txt:"Prefiro trabalhos com contato humano intenso.", dim:"DISC_I" },
+  { id:"Q18", txt:"Consigo vender ideias com entusiasmo.", dim:"DISC_I" },
+  { id:"Q19", txt:"Gosto de trabalhar em equipe.", dim:"DISC_I" },
+  { id:"Q20", txt:"Comunicação é um dos meus pontos fortes.", dim:"DISC_I" },
+
+  // DISC S (21-30)
+  { id:"Q21", txt:"Prefiro ambientes previsíveis e organizados.", dim:"DISC_S" },
+  { id:"Q22", txt:"Sou paciente com pessoas e processos.", dim:"DISC_S" },
+  { id:"Q23", txt:"Valorizo relações de longo prazo no trabalho.", dim:"DISC_S" },
+  { id:"Q24", txt:"Mudanças bruscas me causam desconforto.", dim:"DISC_S" },
+  { id:"Q25", txt:"Sou consistente no meu ritmo de trabalho.", dim:"DISC_S" },
+  { id:"Q26", txt:"Evito conflitos sempre que possível.", dim:"DISC_S" },
+  { id:"Q27", txt:"Gosto de ajudar colegas.", dim:"DISC_S" },
+  { id:"Q28", txt:"Prefiro segurança a risco.", dim:"DISC_S" },
+  { id:"Q29", txt:"Trabalho bem seguindo rotinas.", dim:"DISC_S" },
+  { id:"Q30", txt:"Lealdade à equipe é muito importante para mim.", dim:"DISC_S" },
+
+  // DISC C (31-40)
+  { id:"Q31", txt:"Gosto de seguir regras e padrões definidos.", dim:"DISC_C" },
+  { id:"Q32", txt:"Sou detalhista e atento a erros.", dim:"DISC_C" },
+  { id:"Q33", txt:"Prefiro decisões baseadas em dados e fatos.", dim:"DISC_C" },
+  { id:"Q34", txt:"Questiono processos mal estruturados.", dim:"DISC_C" },
+  { id:"Q35", txt:"Prezo por qualidade técnica.", dim:"DISC_C" },
+  { id:"Q36", txt:"Analiso riscos antes de agir.", dim:"DISC_C" },
+  { id:"Q37", txt:"Gosto de procedimentos claros.", dim:"DISC_C" },
+  { id:"Q38", txt:"Sou criterioso antes de aceitar uma ideia.", dim:"DISC_C" },
+  { id:"Q39", txt:"Tenho facilidade com normas e compliance.", dim:"DISC_C" },
+  { id:"Q40", txt:"Organização é essencial para meu desempenho.", dim:"DISC_C" },
+
+  // Big Five (41-65)
+  { id:"Q41", txt:"Gosto de aprender coisas novas constantemente.", dim:"B5_O" },
+  { id:"Q42", txt:"Sou curioso intelectualmente.", dim:"B5_O" },
+  { id:"Q43", txt:"Mudanças me estimulam.", dim:"B5_O" },
+  { id:"Q44", txt:"Gosto de testar novas abordagens.", dim:"B5_O" },
+  { id:"Q45", txt:"Sou criativo ao resolver problemas.", dim:"B5_O" },
+
+  { id:"Q46", txt:"Planejo minhas tarefas com antecedência.", dim:"B5_C" },
+  { id:"Q47", txt:"Cumpro prazos rigorosamente.", dim:"B5_C" },
+  { id:"Q48", txt:"Sou disciplinado no trabalho.", dim:"B5_C" },
+  { id:"Q49", txt:"Tenho foco em resultados.", dim:"B5_C" },
+  { id:"Q50", txt:"Sou persistente mesmo diante de dificuldades.", dim:"B5_C" },
+
+  { id:"Q51", txt:"Sinto-me energizado ao interagir com pessoas.", dim:"B5_E" },
+  { id:"Q52", txt:"Gosto de ambientes movimentados.", dim:"B5_E" },
+  { id:"Q53", txt:"Costumo me expressar com facilidade.", dim:"B5_E" },
+  { id:"Q54", txt:"Prefiro trabalhar com pessoas a trabalhar sozinho.", dim:"B5_E" },
+  { id:"Q55", txt:"Não tenho dificuldade em falar em público.", dim:"B5_E" },
+
+  { id:"Q56", txt:"Preocupo-me com o bem-estar dos outros.", dim:"B5_A" },
+  { id:"Q57", txt:"Evito atitudes agressivas.", dim:"B5_A" },
+  { id:"Q58", txt:"Sou cooperativo em equipe.", dim:"B5_A" },
+  { id:"Q59", txt:"Gosto de ajudar sem esperar algo em troca.", dim:"B5_A" },
+  { id:"Q60", txt:"Sou empático com colegas.", dim:"B5_A" },
+
+  { id:"Q61", txt:"Lido bem com pressão.", dim:"B5_Ninv" },
+  { id:"Q62", txt:"Consigo manter a calma em situações difíceis.", dim:"B5_Ninv" },
+  { id:"Q63", txt:"Raramente me sinto ansioso no trabalho.", dim:"B5_Ninv" },
+  { id:"Q64", txt:"Separo emoções de decisões profissionais.", dim:"B5_Ninv" },
+  { id:"Q65", txt:"Tenho boa resiliência emocional.", dim:"B5_Ninv" },
+
+  // Motivação (66-75)
+  { id:"Q66", txt:"Salário competitivo é essencial para minha motivação.", dim:"MOT" },
+  { id:"Q67", txt:"Reconhecimento pelo trabalho bem feito me motiva.", dim:"MOT" },
+  { id:"Q68", txt:"Crescimento profissional é mais importante que estabilidade.", dim:"MOT" },
+  { id:"Q69", txt:"Autonomia me motiva mais que controle.", dim:"MOT" },
+  { id:"Q70", txt:"Gosto de desafios constantes.", dim:"MOT" },
+  { id:"Q71", txt:"Propósito no trabalho é fundamental para mim.", dim:"MOT" },
+  { id:"Q72", txt:"Aprendizado contínuo me motiva.", dim:"MOT" },
+  { id:"Q73", txt:"Ambiente harmonioso é essencial.", dim:"MOT" },
+  { id:"Q74", txt:"Metas claras me estimulam.", dim:"MOT" },
+  { id:"Q75", txt:"Benefícios e segurança influenciam minha permanência.", dim:"MOT" },
+
+  // Estresse (76-85)
+  { id:"Q76", txt:"Falta de clareza nas expectativas me estressa.", dim:"STR" },
+  { id:"Q77", txt:"Microgestão prejudica meu desempenho.", dim:"STR" },
+  { id:"Q78", txt:"Excesso de pressão constante me desgasta.", dim:"STR" },
+  { id:"Q79", txt:"Conflitos frequentes afetam minha produtividade.", dim:"STR" },
+  { id:"Q80", txt:"Falta de reconhecimento me desmotiva.", dim:"STR" },
+  { id:"Q81", txt:"Mudanças sem comunicação clara geram estresse.", dim:"STR" },
+  { id:"Q82", txt:"Trabalhar com pessoas desorganizadas me incomoda.", dim:"STR" },
+  { id:"Q83", txt:"Ambientes instáveis afetam meu desempenho.", dim:"STR" },
+  { id:"Q84", txt:"Falta de autonomia gera frustração.", dim:"STR" },
+  { id:"Q85", txt:"Sobrecarga contínua prejudica minha saúde emocional.", dim:"STR" },
+
+  // ICP (86-95)
+  { id:"Q86", txt:"Confio nas minhas decisões profissionais.", dim:"ICP" },
+  { id:"Q87", txt:"Reconheço meus pontos fortes com clareza.", dim:"ICP" },
+  { id:"Q88", txt:"Sei identificar minhas limitações.", dim:"ICP" },
+  { id:"Q89", txt:"Aceito feedbacks sem levar para o lado pessoal.", dim:"ICP" },
+  { id:"Q90", txt:"Tenho clareza dos meus objetivos de carreira.", dim:"ICP" },
+  { id:"Q91", txt:"Sei dizer “não” quando necessário.", dim:"ICP" },
+  { id:"Q92", txt:"Assumo responsabilidade pelos meus erros.", dim:"ICP" },
+  { id:"Q93", txt:"Tenho segurança para me posicionar.", dim:"ICP" },
+  { id:"Q94", txt:"Consigo lidar bem com críticas.", dim:"ICP" },
+  { id:"Q95", txt:"Sinto-me preparado para desafios maiores.", dim:"ICP" },
+];
+
+/* =========================================================
+   2) RENDER
+========================================================= */
+function renderQuestions(sectionId, filterFn){
+  const root = document.getElementById(sectionId);
+  root.innerHTML = "";
+  QUESTIONS.filter(filterFn).forEach(q=>{
+    const el = document.createElement("div");
+    el.className = "q";
+    el.innerHTML = `
+      <div class="qt"><b>${q.id}</b> — ${q.txt}</div>
+      <div class="scale" role="group" aria-label="${q.id}">
+        ${SCALE_LABELS.map(v => `
+          <label class="chip">
+            <input class="ans" type="radio" name="${q.id}" value="${v}">
+            ${v}
+          </label>
+        `).join("")}
+      </div>
+    `;
+    root.appendChild(el);
+  });
+}
+
+function bootRender(){
+  renderQuestions("secDISC", q => {
+    const n = qNum(q.id);
+    return n >= 1 && n <= 40;
+  });
+  renderQuestions("secB5", q => {
+    const n = qNum(q.id);
+    return n >= 41 && n <= 65;
+  });
+  renderQuestions("secMOT", q => {
+    const n = qNum(q.id);
+    return n >= 66 && n <= 75;
+  });
+  renderQuestions("secSTR", q => {
+    const n = qNum(q.id);
+    return n >= 76 && n <= 85;
+  });
+  renderQuestions("secICP", q => {
+    const n = qNum(q.id);
+    return n >= 86 && n <= 95;
+  });
+}
+
+/* =========================================================
+   3) COLETA / VALIDAÇÃO / PROGRESSO
+========================================================= */
+function getAnswers(){
+  const ans = {};
+  for(const q of QUESTIONS){
+    const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+    ans[q.id] = checked ? Number(checked.value) : null;
+  }
+  return ans;
+}
+function validateAnswers(ans){
+  return QUESTIONS.filter(q => ans[q.id] == null).map(q=>q.id);
+}
+function updateProgress(){
+  const ans = getAnswers();
+  const done = Object.values(ans).filter(v=>typeof v==="number").length;
+  const total = QUESTIONS.length;
+  const pct = Math.round((done/total)*100);
+  document.getElementById("progBar").style.width = pct + "%";
+  document.getElementById("progText").textContent = `${done}/${total} respondidas (${pct}%)`;
+}
+
+/* =========================================================
+   4) SCORING
+========================================================= */
+const DISC_NAMES = {D:"Dominância", I:"Influência", S:"Estabilidade", C:"Conformidade"};
+const TEMP_NAMES = { CHOL:"Colérico", SANG:"Sanguíneo", PHLE:"Fleumático", MEL:"Melancólico" };
+
+function computeScores(ans){
+  const byDim = {};
+  for(const q of QUESTIONS){
+    const v = ans[q.id];
+    if(!byDim[q.dim]) byDim[q.dim] = [];
+    if(typeof v === "number") byDim[q.dim].push(v);
+  }
+
+  const D = mean(byDim["DISC_D"]||[]);
+  const I = mean(byDim["DISC_I"]||[]);
+  const S = mean(byDim["DISC_S"]||[]);
+  const C = mean(byDim["DISC_C"]||[]);
+
+  const chol = D, sang = I, phle = S, mel = C;
+
+  const O = mean(byDim["B5_O"]||[]);
+  const CC = mean(byDim["B5_C"]||[]);
+  const E = mean(byDim["B5_E"]||[]);
+  const A = mean(byDim["B5_A"]||[]);
+  const Ninv = mean(byDim["B5_Ninv"]||[]);
+
+  const MOT = mean(byDim["MOT"]||[]);
+  const STR = mean(byDim["STR"]||[]);
+  const ICP = mean(byDim["ICP"]||[]);
+
+  const discMap = {D,I,S,C};
+  const discSorted = Object.entries(discMap).sort((a,b)=>b[1]-a[1]);
+  const discTop = discSorted[0][0];
+  const discSecond = discSorted[1][0];
+
+  const tempMap = {CHOL:chol, SANG:sang, PHLE:phle, MEL:mel};
+  const tempSorted = Object.entries(tempMap).sort((a,b)=>b[1]-a[1]);
+  const tempTop = tempSorted[0][0];
+  const tempSecond = tempSorted[1][0];
+
+  const allVals = Object.values(ans).filter(v=>typeof v==="number");
+  const completion = allVals.length / QUESTIONS.length;
+  const mu = mean(allVals);
+  const variance = mean(allVals.map(v => (v-mu)*(v-mu)));
+  const std = Math.sqrt(variance);
+  const confidence = clamp(0.15 + 0.75*completion + 0.20*(1 - clamp(std/2,0,1)), 0, 1);
+
+  return {
+    disc:{D,I,S,C, top:discTop, second:discSecond},
+    temp:{CHOL:chol, SANG:sang, PHLE:phle, MEL:mel, top:tempTop, second:tempSecond},
+    big5:{O, C:CC, E, A, Ninv},
+    mot:MOT, str:STR, icp:ICP,
+    confidence
+  };
+}
+
+function icpLabel(icp){
+  if(icp < 2.5) return "Baixa autoconfiança (necessita estrutura e suporte)";
+  if(icp < 3.5) return "Moderada (em desenvolvimento)";
+  if(icp < 4.3) return "Boa (seguro e consistente)";
+  return "Alta (maturidade e segurança elevadas)";
+}
+
+function discNarrative(top, second){
+  const pair = `${top}${second}`;
+  const base = {
+    "DI":"Execução rápida + influência: liderança, persuasão, ritmo alto e foco em metas.",
+    "DC":"Decisão firme + rigor: cobrança por padrão, precisão, performance e controle de risco.",
+    "DS":"Direção + constância: foco em resultado com estabilidade e consistência operacional.",
+    "ID":"Comunicação + iniciativa: protagonismo social, energia, influência e ação.",
+    "IS":"Relacionamento + harmonia: engaja, sustenta clima e cooperação em equipe.",
+    "IC":"Comunicação + critério: explica, orienta e busca consistência técnica.",
+    "SD":"Consistência + firmeza situacional: mantém estabilidade e age com assertividade quando necessário.",
+    "SI":"Cooperação + comunicação: equipe, atendimento, paciência e conexão humana.",
+    "SC":"Estável + organizado: rotina, previsibilidade, qualidade e execução constante.",
+    "CD":"Análise + firmeza: questiona, controla risco e decide tecnicamente.",
+    "CI":"Técnico + comunicativo: orienta, padroniza e influencia com cautela.",
+    "CS":"Metódico + consistente: excelência operacional, atenção a detalhes e ritmo regular."
+  };
+  return base[pair] || "Perfil misto; tende a variar conforme contexto e exigência do cargo.";
+}
+
+function tempNarrative(top, second){
+  const pair = `${top}-${second}`;
+  const m = {
+    "CHOL-SANG":"Colérico com traço Sanguíneo: assertivo e rápido, com forte comunicação e influência.",
+    "CHOL-MEL":"Colérico com traço Melancólico: firme e exigente, com alto padrão e foco em qualidade.",
+    "CHOL-PHLE":"Colérico com traço Fleumático: direto e orientado a resultado, com estabilidade e consistência.",
+    "SANG-CHOL":"Sanguíneo com traço Colérico: persuasivo com iniciativa; move pessoas e acelera execução.",
+    "SANG-PHLE":"Sanguíneo com traço Fleumático: relacional e agregador; cria clima e mantém constância.",
+    "SANG-MEL":"Sanguíneo com traço Melancólico: comunicativo com critério; explica, organiza e padroniza.",
+    "PHLE-SANG":"Fleumático com traço Sanguíneo: cooperativo e relacional; bom para atendimento e suporte.",
+    "PHLE-MEL":"Fleumático com traço Melancólico: calmo e metódico; excelência operacional e qualidade.",
+    "PHLE-CHOL":"Fleumático com traço Colérico: estável, mas firme quando precisa; sustenta decisões.",
+    "MEL-CHOL":"Melancólico com traço Colérico: analítico com assertividade; técnico e decisor.",
+    "MEL-PHLE":"Melancólico com traço Fleumático: detalhista e constante; processos, rotinas e qualidade.",
+    "MEL-SANG":"Melancólico com traço Sanguíneo: técnico com comunicação; ensino, orientação e padrão."
+  };
+  return m[pair] || "Temperamento misto; indica combinação de forças clássicas, variando conforme contexto.";
+}
+
+function yCareerHint(scores){
+  const {disc, big5, icp, mot, str, temp} = scores;
+  let lead=0, tech=0, rel=0, ops=0;
+
+  lead += disc.D*1.2 + temp.CHOL*0.6 + big5.E*0.9 + icp*0.9 + mot*0.6;
+  lead -= str*0.5;
+
+  tech += disc.C*1.2 + temp.MEL*0.6 + big5.C*1.2 + big5.O*0.5 + icp*0.6;
+  tech -= str*0.25;
+
+  rel += disc.I*1.2 + temp.SANG*0.6 + big5.A*1.1 + big5.E*0.6 + mot*0.5;
+  rel -= str*0.2;
+
+  ops += disc.S*1.3 + temp.PHLE*0.6 + big5.C*0.7 + big5.Ninv*0.9;
+  ops -= mot*0.1;
+
+  const arr = [
+    ["Liderança", lead],
+    ["Especialista Técnico", tech],
+    ["Relacional/Consultivo", rel],
+    ["Operacional/Estável", ops],
+  ];
+  const max = Math.max(...arr.map(x=>x[1])) || 1;
+  const norm = arr.map(([k,v]) => [k, clamp(Math.round((v/max)*100),0,100)]);
+  norm.sort((a,b)=>b[1]-a[1]);
+  return {scores:norm, top:norm[0], second:norm[1]};
+}
+
+function areaFit(scores){
+  const {disc, temp, big5, mot, str, icp} = scores;
+
+  const best = [];
+  const risk = [];
+
+  const highDrive = disc.D>=3.6 || temp.CHOL>=3.6;
+  const highInfluence = disc.I>=3.6 || temp.SANG>=3.6;
+  const highStability = disc.S>=3.6 || temp.PHLE>=3.6;
+  const highPrecision = disc.C>=3.6 || temp.MEL>=3.6;
+
+  const highConsc = big5.C>=3.6;
+  const highExt = big5.E>=3.6;
+  const highAgree = big5.A>=3.6;
+  const highRes = big5.Ninv>=3.6;
+  const lowRes  = big5.Ninv>0 && big5.Ninv<3.0;
+
+  const lowMot  = mot>0 && mot<3.0;
+  const highStr = str>=3.6;
+
+  if(highInfluence && highExt && icp>=3.3) best.push("Vendas consultivas, relacionamento com cliente, prospecção e negociação");
+  if(highDrive && icp>=3.4) best.push("Liderança comercial/operacional, metas, tomada de decisão e execução");
+  if(highPrecision && highConsc) best.push("Financeiro, controladoria, auditoria, compliance, processos e qualidade");
+  if(highStability && highAgree) best.push("Atendimento, suporte, operações, rotinas críticas e trabalho cooperativo");
+  if(big5.O>=3.6) best.push("Projetos, inovação incremental, melhoria contínua e aprendizado rápido");
+  if(highRes && (highDrive || highInfluence)) best.push("Ambientes de alta pressão com responsabilidade e autonomia");
+
+  if(highStr && lowRes) risk.push("Ambientes com pressão constante e urgência contínua (alto risco de desgaste)");
+  if(highDrive && disc.C < 3.0) risk.push("Funções com burocracia/padrões rígidos sem autonomia (tende a frustrar)");
+  if(highPrecision && disc.I < 3.0) risk.push("Funções de exposição social intensa / persuasão constante (pode gerar desconforto)");
+  if(highStability && big5.O < 3.0) risk.push("Ambientes com mudanças frequentes sem comunicação e metas voláteis");
+  if(lowMot) risk.push("Cargos com baixa clareza de metas e pouco senso de progresso (desmotivação e performance instável)");
+  if(highStr) risk.push("Cargos com microgestão, falta de clareza e sobrecarga recorrente");
+
+  if(!best.length) best.push("Áreas gerais com boa estrutura, clareza de metas e liderança consistente (detalhar na entrevista)");
+  if(!risk.length) risk.push("Nenhuma área crítica evidente; atenção ao fit cultural e estilo de liderança do gestor.");
+
+  return {
+    best:[...new Set(best)],
+    risk:[...new Set(risk)]
+  };
+}
+
+function riskFlags(scores){
+  const flags = [];
+  if(scores.str >= 3.7) flags.push({t:"Risco de estresse elevado", lvl:"bad"});
+  else if(scores.str >= 3.2) flags.push({t:"Atenção a gatilhos de estresse", lvl:"warn"});
+  if(scores.icp < 2.8) flags.push({t:"Baixa segurança para ambientes de alta pressão", lvl:"warn"});
+  if(scores.mot < 2.8) flags.push({t:"Motivação baixa — investigar fit com vaga/ambiente", lvl:"warn"});
+  if(scores.confidence < 0.78) flags.push({t:"Baixa confiança operacional (checar consistência)", lvl:"warn"});
+  if(scores.confidence < 0.65) flags.push({t:"Resultado frágil (reaplicar / entrevista estruturada)", lvl:"bad"});
+  return flags;
+}
+
+/* =========================================================
+   5) GRÁFICOS (Canvas offline)
+========================================================= */
+function clearCanvas(cv){
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.fillStyle = "rgba(12,19,34,.55)";
+  ctx.fillRect(0,0,cv.width,cv.height);
+  return ctx;
+}
+function drawTitle(ctx, text){
+  ctx.fillStyle = "rgba(231,238,252,.92)";
+  ctx.font = "900 18px system-ui";
+  ctx.fillText(text, 18, 32);
+  ctx.strokeStyle = "rgba(36,49,77,.9)";
+  ctx.beginPath(); ctx.moveTo(18, 44); ctx.lineTo(780, 44); ctx.stroke();
+}
+function drawPie(cv, values, labels, title){
+  const ctx = clearCanvas(cv);
+  drawTitle(ctx, title);
+  const cx = 250, cy = 290, r = 160;
+
+  const total = values.reduce((a,b)=>a+b,0) || 1;
+  let a0 = -Math.PI/2;
+  const colors = ["#7aa2ff","#4ade80","#fbbf24","#fb7185"];
+
+  values.forEach((v,i)=>{
+    const ang = (v/total)*Math.PI*2;
+    ctx.beginPath(); ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,a0,a0+ang);
+    ctx.closePath();
+    ctx.fillStyle = colors[i%colors.length];
+    ctx.globalAlpha = 0.85;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    a0 += ang;
+  });
+
+  ctx.font = "800 14px system-ui";
+  labels.forEach((lb,i)=>{
+    const x=470, y=140+i*34;
+    ctx.fillStyle = colors[i%colors.length];
+    ctx.fillRect(x,y-12,18,18);
+    ctx.fillStyle = "rgba(231,238,252,.92)";
+    ctx.fillText(`${lb}: ${fmt1(values[i])} (${Math.round(toPct(values[i]))}%)`, x+28, y+2);
+  });
+
+  ctx.fillStyle = "rgba(154,164,178,.9)";
+  ctx.font = "12px system-ui";
+  ctx.fillText("Obs.: valores em média (1–5) e % normalizado (0–100).", 18, 502);
+}
+
+function drawRadar(cv, values, labels){
+  const ctx = clearCanvas(cv);
+  drawTitle(ctx, "Big Five – radar");
+
+  const cx=400, cy=300, R=190;
+  const n = values.length;
+  const max = 5;
+
+  ctx.strokeStyle = "rgba(36,49,77,.9)";
+  ctx.lineWidth = 1;
+  for(let g=1; g<=5; g++){
+    const rr = (R*g)/5;
+    ctx.beginPath();
+    for(let i=0;i<n;i++){
+      const ang = -Math.PI/2 + (i*2*Math.PI/n);
+      const x = cx + rr*Math.cos(ang);
+      const y = cy + rr*Math.sin(ang);
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.closePath(); ctx.stroke();
+  }
+
+  ctx.fillStyle = "rgba(231,238,252,.92)";
+  ctx.font = "12px system-ui";
+  for(let i=0;i<n;i++){
+    const ang = -Math.PI/2 + (i*2*Math.PI/n);
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(cx + R*Math.cos(ang), cy + R*Math.sin(ang));
+    ctx.stroke();
+
+    const x = cx + (R+16)*Math.cos(ang);
+    const y = cy + (R+16)*Math.sin(ang);
+    const tx = x + (Math.cos(ang) > 0 ? 6 : -6);
+    const ty = y + (Math.sin(ang) > 0 ? 12 : -2);
+    ctx.textAlign = Math.cos(ang) > 0 ? "left" : "right";
+    ctx.fillText(labels[i], tx, ty);
+  }
+  ctx.textAlign = "left";
+
+  ctx.beginPath();
+  for(let i=0;i<n;i++){
+    const ang = -Math.PI/2 + (i*2*Math.PI/n);
+    const rr = (values[i]/max)*R;
+    const x = cx + rr*Math.cos(ang);
+    const y = cy + rr*Math.sin(ang);
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = "rgba(122,162,255,.28)";
+  ctx.strokeStyle = "rgba(122,162,255,.85)";
+  ctx.lineWidth = 2;
+  ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = "rgba(231,238,252,.92)";
+  ctx.font = "900 14px system-ui";
+  ctx.fillText("Pontuações", 18, 90);
+  ctx.font = "13px system-ui";
+  labels.forEach((lb,i)=> ctx.fillText(`${lb}: ${fmt1(values[i])}`, 18, 120+i*22));
+}
+
+function drawBars2(cv, a, b, aLabel, bLabel, title){
+  const ctx = clearCanvas(cv);
+  drawTitle(ctx, title);
+
+  const baseY = 440;
+  const leftX = 200, gap=180, bw=120, max=5;
+
+  ctx.strokeStyle = "rgba(36,49,77,.9)";
+  ctx.beginPath(); ctx.moveTo(120,baseY); ctx.lineTo(700,baseY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(120,baseY); ctx.lineTo(120,130); ctx.stroke();
+
+  function bar(x, val, label){
+    const h = (val/max)*280;
+    ctx.fillStyle = "rgba(122,162,255,.75)";
+    ctx.fillRect(x, baseY-h, bw, h);
+    ctx.strokeStyle = "rgba(231,238,252,.5)";
+    ctx.strokeRect(x, baseY-h, bw, h);
+
+    ctx.fillStyle = "rgba(231,238,252,.92)";
+    ctx.font = "900 14px system-ui";
+    ctx.fillText(label, x+10, 470);
+    ctx.font = "14px system-ui";
+    ctx.fillText(fmt1(val), x+42, baseY-h-10);
+  }
+  bar(leftX, a, aLabel);
+  bar(leftX+gap, b, bLabel);
+}
+
+function drawGauge(cv, icp){
+  const ctx = clearCanvas(cv);
+  drawTitle(ctx, "ICP – Índice de Confiança Profissional");
+
+  const x=110, y=260, w=580, h=40;
+  ctx.strokeStyle="rgba(231,238,252,.35)";
+  ctx.strokeRect(x,y,w,h);
+
+  function seg(a,b, alpha){
+    const xa = x + (a/5)*w;
+    const xb = x + (b/5)*w;
+    ctx.fillStyle = `rgba(122,162,255,${alpha})`;
+    ctx.fillRect(xa,y, xb-xa, h);
+  }
+  seg(0,2.4,0.20); seg(2.4,3.4,0.28); seg(3.4,4.2,0.36); seg(4.2,5.0,0.44);
+
+  const px = x + (icp/5)*w;
+  ctx.strokeStyle="rgba(231,238,252,.9)";
+  ctx.beginPath(); ctx.moveTo(px,y-10); ctx.lineTo(px,y+h+10); ctx.stroke();
+
+  ctx.fillStyle="rgba(231,238,252,.92)";
+  ctx.font="950 26px system-ui";
+  ctx.fillText(fmt1(icp), x, 210);
+
+  ctx.font="14px system-ui";
+  ctx.fillStyle="rgba(154,164,178,.92)";
+  ctx.fillText("Classificação:", x+120, 210);
+  ctx.fillStyle="rgba(231,238,252,.92)";
+  ctx.font="900 14px system-ui";
+  ctx.fillText(icpLabel(icp), x+215, 210);
+
+  ctx.fillStyle="rgba(154,164,178,.9)";
+  ctx.font="12px system-ui";
+  for(let t=0;t<=5;t++){
+    const tx = x + (t/5)*w;
+    ctx.fillText(String(t), tx-3, y+h+28);
+  }
+}
+
+function drawBarsNormalized(cv, items, title){
+  const ctx = clearCanvas(cv);
+  drawTitle(ctx, title);
+
+  const x0 = 120, y0 = 420;
+  const w = 560, hMax = 260;
+  const barW = 90, gap = 45;
+
+  ctx.strokeStyle = "rgba(36,49,77,.9)";
+  ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x0+w,y0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x0,y0-hMax-40); ctx.stroke();
+
+  items.forEach((it, i)=>{
+    const [label, val] = it; // 0..100
+    const bh = (val/100)*hMax;
+    const x = x0 + 40 + i*(barW+gap);
+    const y = y0 - bh;
+
+    ctx.fillStyle = "rgba(122,162,255,.75)";
+    ctx.fillRect(x,y,barW,bh);
+    ctx.strokeStyle = "rgba(231,238,252,.5)";
+    ctx.strokeRect(x,y,barW,bh);
+
+    ctx.fillStyle = "rgba(231,238,252,.92)";
+    ctx.font = "900 12px system-ui";
+    ctx.fillText(val+"", x+barW/2-10, y-10);
+
+    ctx.fillStyle = "rgba(154,164,178,.95)";
+    ctx.font = "12px system-ui";
+    ctx.fillText(label, x-10, y0+26);
+  });
+
+  ctx.fillStyle = "rgba(154,164,178,.9)";
+  ctx.font = "12px system-ui";
+  ctx.fillText("Pontuação relativa (0–100) – heurística organizacional para trilhas de carreira.", 18, 502);
+}
+
+/* =========================================================
+   6) RELATÓRIO
+========================================================= */
+function buildReport(meta, scores){
+  const discTop = scores.disc.top;
+  const discSecond = scores.disc.second;
+  const tempTop = scores.temp.top;
+  const tempSecond = scores.temp.second;
+
+  const discText = discNarrative(discTop, discSecond);
+  const tempText = tempNarrative(tempTop, tempSecond);
+
+  const y = yCareerHint(scores);
+  const flags = riskFlags(scores);
+  const af = areaFit(scores);
+
+  const confPct = Math.round(scores.confidence*100);
+  const motClass = scores.mot < 2.6 ? "Baixa" : scores.mot < 3.5 ? "Moderada" : "Alta";
+  const strClass = scores.str < 2.6 ? "Baixo" : scores.str < 3.5 ? "Moderado" : "Alto";
+
+  const rec = [];
+  if(scores.icp >= 3.5 && scores.str <= 3.4) rec.push("Indicado para ambientes com autonomia e metas claras, desde que exista alinhamento de expectativas e métricas.");
+  if(scores.icp < 3.2) rec.push("Sugere-se onboarding estruturado, feedbacks frequentes e objetivos curtos no período inicial.");
+  if(scores.str >= 3.5) rec.push("Recomenda-se mapear gatilhos de estresse e calibrar o nível de pressão do cargo (risco de desgaste/turnover).");
+  if(scores.disc.C >= 3.7) rec.push("Tende a performar melhor com processos, padrões, qualidade e critérios de decisão bem definidos.");
+  if(scores.disc.I >= 3.7) rec.push("Tende a performar melhor em contextos com relacionamento, influência, negociação e interação humana.");
+
+  const plan = [];
+  plan.push(`Trilha prioritária (Carreira em Y): ${y.top[0]} (${y.top[1]} pts)`);
+  plan.push(`Trilha secundária: ${y.second[0]} (${y.second[1]} pts)`);
+  plan.push("Foco 90 dias: (1) clareza de metas/rotina de feedback (2) reduzir gatilhos de estresse predominantes (3) fortalecer competências críticas do cargo.");
+  if(scores.big5.C < 3.0) plan.push("Se o cargo exige alta organização: treinar planejamento semanal, checklist, gestão do tempo e disciplina de execução.");
+  if(scores.big5.E < 3.0 && scores.disc.I < 3.0) plan.push("Se o cargo exige persuasão: treino de comunicação, roteiros e simulações (role-play) com métricas.");
+  if(scores.big5.Ninv < 3.0) plan.push("Se houver alta pressão: reforçar rotina de recuperação e suporte do gestor (objetivos claros e previsibilidade).");
+
+  const txt =
+`RELATÓRIO INDIVIDUAL – AVALIAÇÃO COMPORTAMENTAL, MOTIVACIONAL E DE CARREIRA (uso organizacional)
+
+Identificação
+• Nome: ${meta.nome || "—"}
+• Cargo analisado: ${meta.cargo || "—"}
+• Processo/Vaga: ${meta.processo || "—"}
+• Modo: ${meta.modo || "—"}
+• Data: ${todayBR()}
+
+1) Sumário executivo
+• DISC predominante: ${DISC_NAMES[discTop]} (${discTop}) | secundário: ${DISC_NAMES[discSecond]} (${discSecond})
+• Temperamento predominante: ${TEMP_NAMES[tempTop]} (${tempTop}) | secundário: ${TEMP_NAMES[tempSecond]} (${tempSecond})
+• Interpretação (DISC): ${discText}
+• Interpretação (Temperamento): ${tempText}
+• Motivação (média 1–5): ${fmt1(scores.mot)} (${motClass})
+• Estresse (média 1–5): ${fmt1(scores.str)} (${strClass})
+• ICP – Confiança (média 1–5): ${fmt1(scores.icp)} (${icpLabel(scores.icp)})
+
+2) DISC + Temperamentos (leitura integrada)
+• DISC: D ${fmt1(scores.disc.D)} | I ${fmt1(scores.disc.I)} | S ${fmt1(scores.disc.S)} | C ${fmt1(scores.disc.C)}
+• Temperamentos: Colérico ${fmt1(scores.temp.CHOL)} | Sanguíneo ${fmt1(scores.temp.SANG)} | Fleumático ${fmt1(scores.temp.PHLE)} | Melancólico ${fmt1(scores.temp.MEL)}
+
+3) Big Five (traços)
+• Abertura: ${fmt1(scores.big5.O)} | Conscienciosidade: ${fmt1(scores.big5.C)} | Extroversão: ${fmt1(scores.big5.E)} | Amabilidade: ${fmt1(scores.big5.A)} | Estabilidade emocional: ${fmt1(scores.big5.Ninv)}
+
+4) Motivadores e gatilhos de estresse
+• Motivação: ${fmt1(scores.mot)} (${motClass})
+• Estresse: ${fmt1(scores.str)} (${strClass})
+
+5) Confiabilidade do resultado (operacional)
+• Índice de confiança operacional: ${confPct}%
+  - Interpretação: ${confPct >= 85 ? "alto" : confPct >= 75 ? "moderado" : "baixo"}
+
+6) Onde tende a performar melhor (fit por perfil)
+${af.best.map(x=>"• "+x).join("\n")}
+
+7) Onde pode ter baixa performance / estresse / desmotivação (risco por perfil)
+${af.risk.map(x=>"• "+x).join("\n")}
+
+8) Carreira em Y (trilhas sugeridas)
+• Top 2 trilhas:
+  1) ${y.top[0]} — ${y.top[1]} pts
+  2) ${y.second[0]} — ${y.second[1]} pts
+• Ranking completo:
+  - ${y.scores.map(x=>`${x[0]}: ${x[1]} pts`).join(" | ")}
+
+Plano de carreira (objetivo)
+${plan.map(x=>"• "+x).join("\n")}
+
+9) Recomendações objetivas
+${rec.map(r=>"• "+r).join("\n") || "• Sem recomendações adicionais."}
+
+Alertas / bandeiras
+${flags.length ? flags.map(f=>`• ${f.t}`).join("\n") : "• Nenhum alerta relevante identificado."}
+
+Declaração de uso
+Instrumento destinado ao contexto organizacional (R&S / desenvolvimento). Não constitui diagnóstico ou laudo psicológico.
+`;
+  return {txt, flags};
+}
+
+/* =========================================================
+   7) KPIs + UI
+========================================================= */
+function setKpis(scores){
+  document.getElementById("kpiDisc").textContent = `${DISC_NAMES[scores.disc.top]} (${scores.disc.top})`;
+  document.getElementById("kpiTemp").textContent = `${TEMP_NAMES[scores.temp.top]} (${scores.temp.top})`;
+  document.getElementById("kpiIcp").textContent = `${fmt1(scores.icp)} • ${icpLabel(scores.icp)}`;
+  document.getElementById("kpiME").textContent = `${fmt1(scores.mot)} (Mot) • ${fmt1(scores.str)} (Est)`;
+
+  const tags = document.getElementById("kpiTags");
+  tags.innerHTML = "";
+
+  const addTag = (text, lvl) => {
+    const s = document.createElement("span");
+    s.className = "tag " + (lvl||"");
+    s.textContent = text;
+    tags.appendChild(s);
+  };
+
+  const c = scores.confidence;
+  addTag(`Confiança operacional: ${Math.round(c*100)}%`, c>=0.85?"good":c>=0.75?"warn":"bad");
+  addTag(`Motivação: ${scores.mot<2.6?"Baixa":scores.mot<3.5?"Moderada":"Alta"}`, scores.mot>=3.5?"good":scores.mot>=3.0?"warn":"bad");
+  addTag(`Estresse: ${scores.str<2.6?"Baixo":scores.str<3.5?"Moderado":"Alto"}`, scores.str<3.0?"good":scores.str<3.5?"warn":"bad");
+  addTag(`Resiliência (Big5): ${scores.big5.Ninv>=3.6?"Alta":scores.big5.Ninv>=3.0?"Moderada":"Baixa"}`, scores.big5.Ninv>=3.6?"good":scores.big5.Ninv>=3.0?"warn":"bad");
+}
+
+/* =========================================================
+   8) AÇÕES
+========================================================= */
+function generate(){
+  const meta = {
+    nome: document.getElementById("nome").value.trim(),
+    cargo: document.getElementById("cargo").value.trim(),
+    processo: document.getElementById("processo").value.trim(),
+    modo: document.getElementById("modo").value
+  };
+
+  const ans = getAnswers();
+  const missing = validateAnswers(ans);
+  if(missing.length){
+    // mostra em blocos para ficar legível
+    const chunk = (arr, size) => arr.reduce((acc, _, i) => (i%size?acc:acc.concat([arr.slice(i,i+size)])), []);
+    const lines = chunk(missing, 15).map(g => g.join(", "));
+    alert(`Faltam respostas (${missing.length}):\n\n` + lines.join("\n"));
+    return;
+  }
+
+  const scores = computeScores(ans);
+  setKpis(scores);
+
+  drawPie(document.getElementById("cvDisc"),
+    [scores.disc.D, scores.disc.I, scores.disc.S, scores.disc.C],
+    ["D","I","S","C"],
+    "DISC – distribuição"
+  );
+
+  drawPie(document.getElementById("cvTemp"),
+    [scores.temp.CHOL, scores.temp.SANG, scores.temp.PHLE, scores.temp.MEL],
+    ["Colérico","Sanguíneo","Fleumático","Melancólico"],
+    "Temperamentos – distribuição"
+  );
+
+  drawRadar(document.getElementById("cvBig5"),
+    [scores.big5.O, scores.big5.C, scores.big5.E, scores.big5.A, scores.big5.Ninv],
+    ["Abertura","Conscienciosidade","Extroversão","Amabilidade","Estabilidade"]
+  );
+
+  drawBars2(document.getElementById("cvME"), scores.mot, scores.str, "Motivação", "Estresse", "Motivação x Estresse");
+  drawGauge(document.getElementById("cvICP"), scores.icp);
+
+  const y = yCareerHint(scores);
+  drawBarsNormalized(document.getElementById("cvY"), y.scores, "Carreira em Y – trilhas sugeridas");
+
+  const {txt, flags} = buildReport(meta, scores);
+  const rep = document.getElementById("report");
+  rep.classList.remove("muted");
+  rep.textContent = (flags.length ? `⚑ ALERTAS: ${flags.map(f=>f.t).join(" | ")}\n\n` : "") + txt;
+}
+
+function resetAll(){
+  document.getElementById("nome").value = "";
+  document.getElementById("cargo").value = "";
+  document.getElementById("processo").value = "";
+  document.getElementById("modo").value = "Online";
+
+  QUESTIONS.forEach(q=>{
+    document.querySelectorAll(`input[name="${q.id}"]`).forEach(r=>r.checked=false);
+  });
+
+  document.getElementById("report").className = "report muted";
+  document.getElementById("report").textContent = "Preencha e clique em “Gerar relatório”.";
+  document.getElementById("kpiDisc").textContent="—";
+  document.getElementById("kpiTemp").textContent="—";
+  document.getElementById("kpiIcp").textContent="—";
+  document.getElementById("kpiME").textContent="—";
+  document.getElementById("kpiTags").innerHTML="";
+  updateProgress();
+
+  ["cvDisc","cvTemp","cvBig5","cvME","cvICP","cvY"].forEach(id=>clearCanvas(document.getElementById(id)));
+}
+
+function fillExample(){
+  document.getElementById("nome").value = "Candidato Exemplo";
+  document.getElementById("cargo").value = "Vendas Consultivas / Comercial";
+  document.getElementById("processo").value = "Demo – Headhunter";
+  document.getElementById("modo").value = "Online";
+
+  const preset = {};
+  QUESTIONS.forEach(q=>{
+    let v = 3;
+    if(q.dim==="DISC_I") v = 5;
+    if(q.dim==="DISC_C") v = 4;
+    if(q.dim==="DISC_D") v = 4;
+    if(q.dim==="DISC_S") v = 3;
+    if(q.dim==="B5_E") v = 5;
+    if(q.dim==="B5_C") v = 4;
+    if(q.dim==="B5_A") v = 4;
+    if(q.dim==="B5_Ninv") v = 4;
+    if(q.dim==="B5_O") v = 4;
+    if(q.dim==="MOT") v = 4;
+    if(q.dim==="STR") v = 3;
+    if(q.dim==="ICP") v = 4;
+    preset[q.id] = v;
+  });
+
+  QUESTIONS.forEach(q=>{
+    const v = preset[q.id];
+    const el = document.querySelector(`input[name="${q.id}"][value="${v}"]`);
+    if(el) el.checked = true;
+  });
+
+  updateProgress();
+  generate();
+}
+
+/* =========================================================
+   9) BOOT
+========================================================= */
+bootRender();
+resetAll();
+
+["cvDisc","cvTemp","cvBig5","cvME","cvICP","cvY"].forEach(id=>clearCanvas(document.getElementById(id)));
+
+document.getElementById("btnGerar").addEventListener("click", generate);
+document.getElementById("btnReset").addEventListener("click", resetAll);
+document.getElementById("btnExemplo").addEventListener("click", fillExample);
+
+// progresso ao responder
+document.addEventListener("change", (e)=>{
+  if(e.target && e.target.classList && e.target.classList.contains("ans")){
+    updateProgress();
+  }
+});
+updateProgress();
+</script>
+</body>
+</html>
